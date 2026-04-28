@@ -8,827 +8,859 @@
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: #f4f6f8;
-      color: #1a1a2e;
-      display: flex;
-      flex-direction: column;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+      background: #f6f6f6;
+      color: #333;
       min-height: 100vh;
       font-size: 14px;
     }
 
-    /* ── TOP BAR ── */
+    /* ── HEADER ── */
     .topbar {
-      display: flex;
-      align-items: center;
-      height: 48px;
-      padding: 0 20px;
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      height: 64px;
       background: #fff;
-      border-bottom: 1px solid #e8eaed;
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 100;
-    }
-    .topbar-logo {
+      border-bottom: 1px solid #e5e5e5;
       display: flex;
       align-items: center;
-      gap: 8px;
-      font-weight: 700;
-      font-size: 15px;
-      color: #1a1a2e;
+      padding: 0 32px;
     }
-    .topbar-logo .logo-icon {
-      width: 28px; height: 28px;
-      background: linear-gradient(135deg, #ff5f2e, #ff8c42);
-      border-radius: 6px;
-      display: flex; align-items: center; justify-content: center;
-      color: #fff;
-      font-weight: 800;
-      font-size: 13px;
-    }
-    .topbar-logo .separator { color: #ccc; margin: 0 2px; }
-    .topbar-logo .hub-text { color: #555; font-weight: 500; }
-    .topbar-actions {
-      margin-left: auto;
-      display: flex;
-      align-items: center;
-      gap: 16px;
-    }
-    .topbar-actions a {
-      font-size: 13px;
-      color: #555;
+    .logo {
+      display: flex; align-items: center; gap: 6px;
+      font-size: 16px; font-weight: 700; color: #333;
       text-decoration: none;
-      display: flex; align-items: center; gap: 4px;
     }
-    .topbar-actions a:hover { color: #1a1a2e; }
-    .avatar {
-      width: 30px; height: 30px;
-      border-radius: 50%;
-      background: #e0e7ff;
+    .logo-icon {
+      width: 28px; height: 28px; border-radius: 6px;
+      background: linear-gradient(135deg, #ff5722, #ff9800);
       display: flex; align-items: center; justify-content: center;
-      font-size: 12px; font-weight: 600; color: #4f46e5;
-      cursor: pointer;
+      font-weight: 800; font-size: 14px; color: #fff;
     }
-    .icon-btn {
-      width: 30px; height: 30px;
-      border-radius: 50%;
-      border: 1px solid #e8eaed;
-      background: #fff;
-      display: flex; align-items: center; justify-content: center;
-      cursor: pointer;
-      color: #555;
-      font-size: 15px;
-    }
-
-    /* ── ANNOUNCEMENT BANNER ── */
-    .announcement {
-      background: #fff9e6;
-      border-bottom: 1px solid #ffe58f;
-      text-align: center;
-      padding: 8px 16px;
-      font-size: 13px;
-      color: #664d00;
-      position: fixed;
-      top: 48px; left: 0; right: 0;
-      z-index: 99;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-    }
-    .announcement .switch-btn {
-      background: #fff;
-      border: 1px solid #d4a800;
-      color: #664d00;
-      border-radius: 6px;
-      padding: 3px 12px;
-      font-size: 12px;
-      cursor: pointer;
-      font-weight: 500;
-    }
-    .announcement .close-x {
+    .logo-sep { color: #ccc; margin: 0 4px; font-weight: 300; }
+    .logo-hub { font-weight: 500; color: #555; font-size: 16px; }
+    .topbar-right {
       margin-left: auto;
-      cursor: pointer;
-      color: #999;
-      font-size: 16px;
-      position: absolute;
-      right: 16px;
+      display: flex; align-items: center; gap: 20px;
     }
+    .dl-center {
+      display: flex; align-items: center; gap: 6px;
+      font-size: 14px; color: #333; text-decoration: none; cursor: pointer;
+    }
+    .dl-center:hover { color: #4848F0; }
+    .dl-icon {
+      width: 20px; height: 20px;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23333' stroke-width='2'%3E%3Cpath d='M12 2v12m0 0l-4-4m4 4l4-4M2 17v2a2 2 0 002 2h16a2 2 0 002-2v-2'/%3E%3C/svg%3E") center/contain no-repeat;
+    }
+    .avatar {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: #4848F0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 13px; font-weight: 700; color: #fff;
+      cursor: pointer;
+    }
+    .close-btn {
+      width: 32px; height: 32px; border-radius: 50%;
+      border: 1px solid #e5e5e5; background: #fff;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; font-size: 16px; color: #666;
+    }
+    .close-btn:hover { background: #f6f6f6; }
+
+    /* ── NOTIFICATION BAR ── */
+    .notif-bar {
+      position: fixed; top: 64px; left: 0; right: 0; z-index: 190;
+      height: 48px;
+      background: #f6f6f6;
+      border-bottom: 1px solid #e5e5e5;
+      display: flex; align-items: center; justify-content: center;
+      gap: 12px; padding: 0 24px;
+    }
+    .notif-text { font-size: 14px; color: #333; }
+    .notif-switch {
+      background: #fff;
+      border: 1px solid #d0d0d0;
+      border-radius: 6px;
+      padding: 5px 14px;
+      font-size: 14px; font-weight: 500; color: #4848F0;
+      cursor: pointer;
+    }
+    .notif-switch:hover { border-color: #4848F0; }
+    .notif-close {
+      position: absolute; right: 20px;
+      background: none; border: none;
+      font-size: 18px; color: #999; cursor: pointer; line-height: 1;
+    }
+    .notif-close:hover { color: #333; }
 
     /* ── LAYOUT ── */
-    .layout {
+    .layout-body {
+      margin-top: 112px; /* header + notif */
       display: flex;
-      margin-top: 84px; /* topbar + announcement */
-      flex: 1;
+      min-height: calc(100vh - 112px);
     }
 
     /* ── SIDEBAR ── */
     .sidebar {
-      width: 220px;
-      min-width: 220px;
-      background: #fff;
-      border-right: 1px solid #e8eaed;
-      padding: 20px 12px;
       position: fixed;
-      top: 84px; left: 0; bottom: 0;
+      top: 112px; left: 0; bottom: 0;
+      width: 240px;
+      background: #fff;
+      border-right: 1px solid #e5e5e5;
       overflow-y: auto;
+      z-index: 100;
     }
-    .sidebar-school {
-      padding: 0 8px 16px;
-      border-bottom: 1px solid #f0f0f0;
-      margin-bottom: 16px;
+    .sidebar-identity {
+      padding: 16px 24px 12px;
+      border-bottom: 1px solid #e5e5e5;
     }
-    .sidebar-school-name {
-      font-weight: 600;
-      font-size: 13px;
-      color: #1a1a2e;
+    .org-chip {
+      display: inline-block;
+      background: #4848F0;
+      color: #fff;
+      font-size: 11px; font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-bottom: 8px;
     }
-    .sidebar-role {
-      font-size: 12px;
-      color: #888;
-      margin-top: 2px;
-    }
-    .sidebar-switch {
-      font-size: 11px;
-      color: #4f86f7;
-      margin-top: 6px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 4px;
-    }
-    .nav-item {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 8px 12px;
-      border-radius: 8px;
-      cursor: pointer;
-      color: #555;
-      font-size: 13px;
-      font-weight: 500;
+    .school-name {
+      font-size: 14px; font-weight: 600; color: #333;
       margin-bottom: 2px;
-      transition: background 0.15s;
+    }
+    .school-role { font-size: 14px; color: #666; margin-bottom: 8px; }
+    .switch-org {
+      display: flex; align-items: center; gap: 4px;
+      font-size: 12px; color: #333; cursor: pointer;
       text-decoration: none;
     }
-    .nav-item:hover { background: #f4f6f8; color: #1a1a2e; }
-    .nav-item.active {
-      background: #eef3ff;
-      color: #4f86f7;
+    .switch-org:hover { color: #4848F0; }
+    .switch-org-icon { font-size: 12px; }
+
+    .sidebar-nav { padding: 8px 0; }
+    .nav-item {
+      display: flex; align-items: center; gap: 10px;
+      padding: 12px 24px;
+      font-size: 14px; color: #333;
+      cursor: pointer; text-decoration: none;
+      position: relative;
+      transition: background 0.12s;
     }
-    .nav-item .nav-icon { font-size: 16px; width: 20px; text-align: center; }
-    .nav-item .nav-chevron { margin-left: auto; color: #ccc; font-size: 11px; }
+    .nav-item:hover { background: #f6f6f6; }
+    .nav-item.active {
+      color: #4848F0;
+      background: #EEEEFD;
+    }
+    .nav-item .nav-icon {
+      width: 20px; height: 20px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .nav-item .nav-label { flex: 1; }
+    .nav-item .nav-arrow { font-size: 12px; color: #999; margin-left: auto; }
+    /* Active left bar */
+    .nav-item.active::before {
+      content: '';
+      position: absolute; left: 0; top: 6px; bottom: 6px;
+      width: 3px; border-radius: 0 2px 2px 0;
+      background: #4848F0;
+    }
+
+    /* Nav icons as SVG inline */
+    .icon-home { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%234848F0'%3E%3Cpath d='M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z'/%3E%3C/svg%3E") center/18px no-repeat; }
+    .icon-library { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23333' stroke-width='2'%3E%3Crect x='3' y='3' width='7' height='7'/%3E%3Crect x='14' y='3' width='7' height='7'/%3E%3Crect x='3' y='14' width='7' height='7'/%3E%3Crect x='14' y='14' width='7' height='7'/%3E%3C/svg%3E") center/18px no-repeat; }
+    .icon-class { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23333' stroke-width='2'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 20c0-4 3.6-7 8-7s8 3 8 7'/%3E%3C/svg%3E") center/18px no-repeat; }
+    .icon-reports { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23333' stroke-width='2'%3E%3Cpath d='M18 20V10M12 20V4M6 20v-6'/%3E%3C/svg%3E") center/18px no-repeat; }
+    .icon-settings { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23333' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3Cpath d='M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z'/%3E%3C/svg%3E") center/18px no-repeat; }
+    .icon-keynote { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23333' stroke-width='2'%3E%3Ccircle cx='8' cy='8' r='4'/%3E%3Cpath d='M10.5 10.5L20 20M17 17l3 3'/%3E%3C/svg%3E") center/18px no-repeat; }
 
     /* ── MAIN CONTENT ── */
     .main {
-      margin-left: 220px;
+      margin-left: 240px;
       flex: 1;
-      padding: 32px 40px;
-      max-width: 1100px;
+      background: #fff;
+      min-height: 100%;
+      padding: 32px 16px 48px 40px;
     }
 
-    .page-greeting {
-      font-size: 22px;
+    .page-title {
+      font-size: 32px;
       font-weight: 700;
-      color: #1a1a2e;
-      margin-bottom: 28px;
+      color: #333;
+      margin-bottom: 40px;
     }
 
-    /* ── SECTION ── */
-    .section { margin-bottom: 36px; }
+    /* ── SECTIONS ── */
+    .section { margin-bottom: 48px; }
+
     .section-header {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-    .section-title {
-      font-size: 15px;
-      font-weight: 600;
-      color: #1a1a2e;
-    }
-    .section-link {
-      margin-left: auto;
-      font-size: 13px;
-      color: #4f86f7;
-      text-decoration: none;
-      display: flex; align-items: center; gap: 4px;
-    }
-    .section-link:hover { text-decoration: underline; }
-
-    /* ── TAB FILTER ── */
-    .tab-filter {
-      display: flex;
-      gap: 6px;
+      display: flex; align-items: center;
+      padding: 0 8px;
       margin-bottom: 16px;
     }
-    .tab {
-      padding: 5px 14px;
-      border-radius: 20px;
-      border: 1px solid #e0e0e0;
-      background: #fff;
-      font-size: 13px;
-      color: #555;
-      cursor: pointer;
-      font-weight: 500;
-      transition: all 0.15s;
+    .section-icon {
+      width: 24px; height: 24px;
+      margin-right: 8px; flex-shrink: 0;
     }
-    .tab:hover { border-color: #4f86f7; color: #4f86f7; }
-    .tab.active {
-      background: #4f86f7;
-      border-color: #4f86f7;
+    .section-title {
+      font-size: 20px; font-weight: 700; color: #333;
+      flex: 1;
+    }
+    .section-desc {
+      font-size: 16px; color: #666;
+      padding: 0 8px;
+      margin-bottom: 20px;
+    }
+    .section-see-all {
+      font-size: 14px; color: #4848F0;
+      text-decoration: none; display: flex; align-items: center; gap: 4px;
+      white-space: nowrap;
+    }
+    .section-see-all:hover { text-decoration: underline; }
+    .see-all-center {
+      text-align: center;
+      margin-top: 16px;
+    }
+    .see-all-center a {
+      font-size: 14px; color: #4848F0; text-decoration: none;
+      display: inline-flex; align-items: center; gap: 4px;
+    }
+    .see-all-center a:hover { text-decoration: underline; }
+
+    /* ── SEGMENT BUTTONS ── */
+    .seg-btns {
+      display: flex; gap: 8px;
+      padding: 0 8px;
+      margin-bottom: 20px;
+    }
+    .seg-btn {
+      height: 48px;
+      padding: 0 20px;
+      border-radius: 24px;
+      border: 1.5px solid #e5e5e5;
+      background: #fff;
+      font-size: 16px; font-weight: 500; color: #333;
+      cursor: pointer;
+      transition: all 0.15s;
+      white-space: nowrap;
+    }
+    .seg-btn:hover { border-color: #4848F0; color: #4848F0; }
+    .seg-btn.active {
+      background: #4848F0;
+      border-color: #4848F0;
       color: #fff;
     }
 
-    /* ── FILE CARDS ── */
-    .cards-grid {
+    /* ── CARD GRID ── */
+    .card-grid {
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 12px;
+      grid-template-columns: repeat(4, 218px);
+      gap: 16px;
+      padding: 0 8px;
     }
-    .file-card {
+
+    /* Library card: 218x243 */
+    .lib-card {
+      width: 218px;
       background: #fff;
-      border-radius: 10px;
-      border: 1px solid #eaecef;
+      border: 1px solid #e5e5e5;
+      border-radius: 8px;
       overflow: hidden;
       cursor: pointer;
       transition: box-shadow 0.15s, transform 0.15s;
     }
-    .file-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.10); transform: translateY(-2px); }
-    .file-card-thumb {
-      height: 88px;
-      background: #f0f4ff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 28px;
-      position: relative;
-      overflow: hidden;
+    .lib-card:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.10); transform: translateY(-2px); }
+
+    .card-header {
+      height: 38px;
+      padding: 0 12px;
+      display: flex; align-items: center; gap: 8px;
+      border-bottom: 1px solid #f0f0f0;
     }
-    .file-card-thumb img {
+    .card-header-icon {
+      width: 16px; height: 16px; flex-shrink: 0;
+      color: #333;
+    }
+    .card-filename {
+      font-size: 14px; font-weight: 500; color: #333;
+      flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .card-ext { font-size: 14px; color: #333; }
+    .card-checkbox {
+      width: 16px; height: 16px;
+      border: 1.5px solid #ccc;
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+
+    .card-thumb {
+      height: 123px;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+    .card-thumb img {
       width: 100%; height: 100%; object-fit: cover;
     }
-    .file-card-thumb .thumb-placeholder {
-      font-size: 32px;
-      opacity: 0.6;
+    .card-thumb-doc {
+      width: 100%; height: 100%;
+      background: #f6f6f6;
+      display: flex; align-items: center; justify-content: center;
     }
-    .file-card-body { padding: 10px; }
-    .file-card-title {
-      font-size: 12px;
-      font-weight: 600;
-      color: #1a1a2e;
-      margin-bottom: 4px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .file-card-meta {
-      font-size: 11px;
-      color: #888;
-      display: flex; align-items: center; gap: 4px;
-      margin-bottom: 2px;
-    }
-    .file-card-date {
-      font-size: 10px;
-      color: #aaa;
-    }
-    .badge {
-      display: inline-block;
-      font-size: 10px;
-      padding: 1px 6px;
-      border-radius: 4px;
-      font-weight: 600;
-    }
-    .badge-green { background: #e6f9f0; color: #00a854; }
-    .badge-blue  { background: #e8f0fe; color: #4f86f7; }
-    .badge-purple{ background: #f3e8ff; color: #7c3aed; }
-
-    /* thumb color variants */
-    .thumb-green  { background: #e6f9f0; }
-    .thumb-yellow { background: #fff8e1; }
-    .thumb-blue   { background: #e8f3ff; }
-    .thumb-pink   { background: #fce8f0; }
-    .thumb-teal   { background: #e0f5f5; }
-
-    /* doc icon in thumb */
-    .doc-icon {
-      width: 40px; height: 48px;
+    .doc-placeholder {
+      width: 48px; height: 60px;
       background: #fff;
-      border: 1px solid #ddd;
+      border: 1.5px solid #ddd;
       border-radius: 4px;
       display: flex; flex-direction: column;
       align-items: center; justify-content: center;
-      gap: 4px;
+      gap: 5px;
     }
-    .doc-icon .line {
-      width: 24px; height: 3px;
-      background: #ddd;
-      border-radius: 2px;
+    .doc-placeholder .dp-line {
+      width: 28px; height: 3px;
+      background: #e0e0e0; border-radius: 2px;
     }
 
-    /* ── ACTIVITY SLIDES GRID ── */
-    .slides-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
+    .card-info {
+      padding: 8px 12px 10px;
     }
-    .slide-card {
+    .card-info-row {
+      display: flex; align-items: center; gap: 6px;
+      margin-bottom: 4px;
+    }
+    .card-info-icon { width: 14px; height: 14px; flex-shrink: 0; }
+    .card-info-text { font-size: 12px; font-weight: 500; color: #333; }
+    .card-date { font-size: 12px; color: #666; margin-top: 4px; }
+
+    /* thumbnail backgrounds */
+    .thumb-green  { background: linear-gradient(135deg, #c8e6c9, #81c784); }
+    .thumb-quiz   { background: #fff8e1; }
+    .thumb-blue   { background: #e3f2fd; }
+
+    /* quiz card content */
+    .quiz-content {
+      padding: 10px;
+      font-size: 10px; color: #555;
+      line-height: 1.4;
+    }
+
+    /* Science card label */
+    .thumb-label {
+      position: absolute;
+      top: 8px; left: 8px;
+      font-size: 18px; font-weight: 700;
+      color: rgba(255,255,255,0.9);
+      text-shadow: 0 1px 3px rgba(0,0,0,0.3);
+    }
+
+    /* ── ACTIVITY CARDS: 218x195 ── */
+    .act-card {
+      width: 218px;
       background: #fff;
-      border-radius: 10px;
-      border: 1px solid #eaecef;
-      overflow: hidden;
-      cursor: pointer;
-      transition: box-shadow 0.15s, transform 0.15s;
-    }
-    .slide-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.10); transform: translateY(-2px); }
-    .slide-thumb {
-      height: 110px;
-      position: relative;
-      overflow: hidden;
-    }
-    .slide-thumb img {
-      width: 100%; height: 100%; object-fit: cover;
-    }
-    .slide-thumb-bg {
-      width: 100%; height: 100%;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 36px;
-    }
-    .slide-card-body { padding: 8px 10px; }
-    .slide-card-title {
-      font-size: 12px;
-      font-weight: 600;
-      color: #1a1a2e;
-      margin-bottom: 2px;
-    }
-    .slide-card-meta { font-size: 11px; color: #aaa; }
-
-    /* ── TEMPLATES ── */
-    .template-tabs {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 16px;
-      flex-wrap: wrap;
-    }
-    .tmpl-tab {
-      padding: 7px 18px;
+      border: 1px solid #e5e5e5;
       border-radius: 8px;
-      border: 1.5px solid #e0e0e0;
-      background: #fff;
-      font-size: 13px;
-      font-weight: 500;
-      color: #555;
-      cursor: pointer;
-      transition: all 0.15s;
-    }
-    .tmpl-tab:hover { border-color: #4f86f7; color: #4f86f7; }
-    .tmpl-tab.active {
-      background: #4f86f7;
-      border-color: #4f86f7;
-      color: #fff;
-    }
-    .templates-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
-    }
-    .tmpl-card {
-      background: #fff;
-      border-radius: 10px;
-      border: 1px solid #eaecef;
       overflow: hidden;
       cursor: pointer;
       transition: box-shadow 0.15s, transform 0.15s;
     }
-    .tmpl-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.10); transform: translateY(-2px); }
-    .tmpl-thumb {
-      height: 100px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 13px;
-      font-weight: 600;
-      color: #fff;
-      letter-spacing: 0.3px;
-      position: relative;
+    .act-card:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.10); transform: translateY(-2px); }
+    .act-thumb {
+      height: 123px;
+      overflow: hidden;
     }
-    .tmpl-thumb-inner {
-      width: 80%; height: 70%;
-      background: rgba(255,255,255,0.15);
-      border-radius: 6px;
-      border: 1.5px solid rgba(255,255,255,0.4);
-      display: flex; align-items: center; justify-content: center;
-      flex-direction: column;
+    .act-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .act-info {
+      padding: 8px 12px 10px;
+    }
+    .act-title { font-size: 14px; font-weight: 500; color: #333; margin-bottom: 2px; }
+    .act-date { font-size: 12px; color: #666; }
+
+    /* Thumbnail color themes */
+    .thumb-flowers { background: linear-gradient(135deg, #ffb74d, #ff8a65); }
+    .thumb-farm    { background: linear-gradient(135deg, #aed581, #8bc34a); }
+    .thumb-pet     { background: linear-gradient(135deg, #90caf9, #64b5f6); }
+    .thumb-water   { background: linear-gradient(135deg, #4dd0e1, #0097a7); }
+
+    /* ── TEMPLATE CARDS ── */
+    .tmpl-card {
+      width: 218px;
+      background: #fff;
+      border: 1px solid #e5e5e5;
+      border-radius: 8px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: box-shadow 0.15s, transform 0.15s;
+    }
+    .tmpl-card:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.10); transform: translateY(-2px); }
+    .tmpl-thumb {
+      height: 123px;
+      padding: 10px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
       gap: 4px;
     }
-    .tmpl-thumb-inner .tmpl-title-small {
-      font-size: 11px;
-      font-weight: 700;
-      color: #fff;
+    .tmpl-mini {
+      border-radius: 3px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 8px; font-weight: 600; color: #fff;
+      overflow: hidden;
     }
-    .tmpl-thumb-inner .tmpl-lines {
-      display: flex; flex-direction: column; gap: 3px;
+    .tmpl-info {
+      padding: 8px 12px 10px;
     }
-    .tmpl-thumb-inner .tmpl-line {
-      width: 60px; height: 2px;
-      background: rgba(255,255,255,0.5);
-      border-radius: 2px;
-    }
-    .tmpl-card-body { padding: 10px; }
-    .tmpl-card-title { font-size: 12px; font-weight: 600; color: #1a1a2e; margin-bottom: 2px; }
-    .tmpl-card-sub { font-size: 11px; color: #aaa; }
+    .tmpl-name { font-size: 14px; font-weight: 500; color: #333; margin-bottom: 2px; }
+    .tmpl-sub  { font-size: 12px; color: #666; }
 
     /* ── FOOTER ── */
     footer {
-      background: #fff;
-      border-top: 1px solid #e8eaed;
-      padding: 24px 40px;
-      margin-left: 220px;
+      background: #f6f6f6;
+      border-top: 1px solid #e5e5e5;
     }
-    .footer-inner {
-      display: flex;
-      gap: 48px;
-      flex-wrap: wrap;
+    .footer-top {
+      display: flex; align-items: center;
+      padding: 24px 40px 20px;
+      gap: 32px;
     }
-    .footer-brand {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-weight: 700;
-      font-size: 14px;
-      color: #1a1a2e;
-      margin-bottom: 8px;
+    .footer-logo {
+      display: flex; align-items: center; gap: 6px;
+      font-size: 15px; font-weight: 700; color: #333;
+      margin-right: 40px;
     }
-    .footer-lang {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 12px;
-      color: #555;
-      border: 1px solid #e0e0e0;
-      border-radius: 6px;
-      padding: 4px 10px;
-      cursor: pointer;
-      width: fit-content;
+    .footer-logo .logo-icon { width: 22px; height: 22px; font-size: 11px; }
+    .footer-divider {
+      border: none; border-top: 1px solid #e5e5e5;
+      margin: 0 40px;
+    }
+    .footer-links {
+      display: flex; gap: 80px;
+      padding: 16px 40px;
     }
     .footer-col-title {
-      font-size: 12px;
-      font-weight: 600;
-      color: #888;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
+      font-size: 12px; font-weight: 600; color: #999;
+      text-transform: uppercase; letter-spacing: 0.5px;
       margin-bottom: 10px;
     }
     .footer-link {
-      display: block;
-      font-size: 13px;
-      color: #555;
-      text-decoration: none;
-      margin-bottom: 6px;
+      display: block; font-size: 14px; color: #555;
+      text-decoration: none; margin-bottom: 8px;
     }
-    .footer-link:hover { color: #4f86f7; }
+    .footer-link:hover { color: #4848F0; }
+    .lang-select {
+      display: flex; align-items: center; gap: 8px;
+      border: 1px solid #d0d0d0; border-radius: 6px;
+      padding: 8px 14px;
+      font-size: 14px; color: #333;
+      background: #fff;
+      cursor: pointer;
+      margin-left: auto;
+    }
     .footer-legal {
-      margin-top: 20px;
-      font-size: 11px;
-      color: #aaa;
-      display: flex; gap: 16px; flex-wrap: wrap;
+      display: flex; gap: 20px;
+      padding: 16px 40px;
+      font-size: 12px; color: #999;
+      border-top: 1px solid #e5e5e5;
     }
-    .footer-legal a { color: #aaa; text-decoration: none; }
+    .footer-legal a { color: #999; text-decoration: none; }
     .footer-legal a:hover { color: #555; }
   </style>
 </head>
 <body>
 
-  <!-- TOP BAR -->
-  <header class="topbar">
-    <div class="topbar-logo">
-      <div class="logo-icon">G</div>
-      GoViewBoard
-      <span class="separator">|</span>
-      <span class="hub-text">Hub</span>
-    </div>
-    <div class="topbar-actions">
-      <a href="#">⬇ Download center</a>
-      <div class="avatar">J</div>
-      <div class="icon-btn">✕</div>
-    </div>
-  </header>
-
-  <!-- ANNOUNCEMENT -->
-  <div class="announcement">
-    Not ready for the new look? Switch back to the original version.
-    <button class="switch-btn">Switch Back</button>
-    <span class="close-x">✕</span>
+<!-- ── HEADER ── -->
+<header class="topbar">
+  <a class="logo" href="#">
+    <div class="logo-icon">G</div>
+    GoViewBoard
+    <span class="logo-sep">|</span>
+    <span class="logo-hub">Hub</span>
+  </a>
+  <div class="topbar-right">
+    <a class="dl-center" href="#">
+      <div class="dl-icon"></div>
+      Download center
+    </a>
+    <div class="avatar">VS</div>
+    <button class="close-btn" title="Close">✕</button>
   </div>
+</header>
 
-  <!-- LAYOUT -->
-  <div class="layout">
+<!-- ── NOTIFICATION BAR ── -->
+<div class="notif-bar" id="notifBar">
+  <span class="notif-text">Not ready for the new look? Switch back to the original version.</span>
+  <button class="notif-switch">Switch Back</button>
+  <button class="notif-close" onclick="dismissNotif()">✕</button>
+</div>
 
-    <!-- SIDEBAR -->
-    <aside class="sidebar">
-      <div class="sidebar-school">
-        <div class="sidebar-school-name">Brookview High School</div>
-        <div class="sidebar-role">Teacher</div>
-        <div class="sidebar-switch">⇄ Switch organization</div>
-      </div>
+<!-- ── LAYOUT ── -->
+<div class="layout-body">
 
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-identity">
+      <div class="org-chip">Organization</div>
+      <div class="school-name">Brookline High School</div>
+      <div class="school-role">Teacher</div>
+      <a class="switch-org" href="#">
+        <span class="switch-org-icon">⇄</span> Switch organization
+      </a>
+    </div>
+
+    <nav class="sidebar-nav">
       <a class="nav-item active" href="#">
-        <span class="nav-icon">🏠</span> Home
+        <div class="nav-icon icon-home"></div>
+        <span class="nav-label">Home</span>
       </a>
       <a class="nav-item" href="#">
-        <span class="nav-icon">📚</span> Library
-        <span class="nav-chevron">›</span>
+        <div class="nav-icon icon-library"></div>
+        <span class="nav-label">Library</span>
+        <span class="nav-arrow">›</span>
       </a>
       <a class="nav-item" href="#">
-        <span class="nav-icon">🎓</span> My Class
-        <span class="nav-chevron">›</span>
+        <div class="nav-icon icon-class"></div>
+        <span class="nav-label">My Class</span>
+        <span class="nav-arrow">›</span>
       </a>
       <a class="nav-item" href="#">
-        <span class="nav-icon">📊</span> Reports
+        <div class="nav-icon icon-reports"></div>
+        <span class="nav-label">Reports</span>
       </a>
       <a class="nav-item" href="#">
-        <span class="nav-icon">⚙️</span> Settings
+        <div class="nav-icon icon-settings"></div>
+        <span class="nav-label">Settings</span>
       </a>
       <a class="nav-item" href="#">
-        <span class="nav-icon">🔑</span> Keynote
+        <div class="nav-icon icon-keynote"></div>
+        <span class="nav-label">Keynote</span>
       </a>
-    </aside>
+    </nav>
+  </aside>
 
-    <!-- MAIN -->
-    <main class="main">
+  <!-- MAIN -->
+  <main class="main">
 
-      <div class="page-greeting">Hi John! Get your classroom ready in a tap ✨</div>
+    <h1 class="page-title">Hi John! Get your classroom ready in a tap ✨</h1>
 
-      <!-- SECTION 1: Recent Library Files -->
-      <section class="section">
-        <div class="section-header">
-          <span>📁</span>
-          <span class="section-title">Review your recent library files</span>
-          <a href="#" class="section-link">See all in my library →</a>
-        </div>
+    <!-- ── SECTION 1: Recent Library Files ── -->
+    <section class="section">
+      <div class="section-header">
+        <svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2">
+          <path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/>
+        </svg>
+        <span class="section-title">Review your recent library files</span>
+        <a class="section-see-all" href="#">See all in my library →</a>
+      </div>
 
-        <div class="tab-filter">
-          <button class="tab active">All</button>
-          <button class="tab">Lessons</button>
-          <button class="tab">Quizzes</button>
-          <button class="tab">Games</button>
-        </div>
+      <div class="seg-btns">
+        <button class="seg-btn active" onclick="switchTab(this, 'lib-tabs')">All</button>
+        <button class="seg-btn" onclick="switchTab(this, 'lib-tabs')">Lessons</button>
+        <button class="seg-btn" onclick="switchTab(this, 'lib-tabs')">Quizzes</button>
+        <button class="seg-btn" onclick="switchTab(this, 'lib-tabs')">Games</button>
+      </div>
 
-        <div class="cards-grid">
-          <!-- Card 1 -->
-          <div class="file-card">
-            <div class="file-card-thumb thumb-green">
-              <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=200&h=120&fit=crop" alt="" />
-            </div>
-            <div class="file-card-body">
-              <div class="file-card-title">Science-01-03</div>
-              <div class="file-card-meta"><span class="badge badge-green">● Grade 1.2</span></div>
-              <div class="file-card-date">Last activity Jan 17, 2025 00:13</div>
+      <div class="card-grid" id="lib-tabs">
+        <!-- Card 1 -->
+        <div class="lib-card">
+          <div class="card-header">
+            <svg class="card-header-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+            <span class="card-filename">Science-01-03</span>
+            <span class="card-ext">.pdf</span>
+            <div class="card-checkbox"></div>
+          </div>
+          <div class="card-thumb thumb-green" style="position:relative;">
+            <div style="width:100%;height:100%;background:linear-gradient(135deg,#a5d6a7,#66bb6a);display:flex;align-items:center;justify-content:center;overflow:hidden;">
+              <div style="font-size:22px;font-weight:800;color:rgba(255,255,255,0.85);letter-spacing:1px;">Bodies</div>
             </div>
           </div>
-
-          <!-- Card 2 -->
-          <div class="file-card">
-            <div class="file-card-thumb thumb-yellow" style="flex-direction:column; gap:4px; padding:8px;">
-              <div style="font-size:11px; color:#888; font-style:italic; text-align:center;">Which statement below is commonly used to refer to the time period of the Ming Tang Dynasty?</div>
+          <div class="card-info">
+            <div class="card-info-row">
+              <svg class="card-info-icon" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9 10h6M9 14h4"/></svg>
+              <span class="card-info-text">Science</span>
             </div>
-            <div class="file-card-body">
-              <div class="file-card-title">Multiple selection</div>
-              <div class="file-card-meta"><span class="badge badge-blue">● Grade 1.2</span></div>
-              <div class="file-card-date">Last activity Jan 17, 2025 18:13</div>
+            <div class="card-info-row">
+              <svg class="card-info-icon" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2"><path d="M4 19V5a2 2 0 012-2h12a2 2 0 012 2v14"/><polyline points="4 19 20 19"/></svg>
+              <span class="card-info-text">Grade 1,2</span>
             </div>
+            <div class="card-date">Last activity Jan 17, 2025 10:13</div>
           </div>
+        </div>
 
-          <!-- Card 3 -->
-          <div class="file-card">
-            <div class="file-card-thumb thumb-blue">
-              <div class="doc-icon">
-                <div class="line"></div><div class="line"></div><div class="line"></div>
+        <!-- Card 2: Multiple selection quiz -->
+        <div class="lib-card">
+          <div class="card-header">
+            <svg class="card-header-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 12h8M8 8h8M8 16h5"/></svg>
+            <span class="card-filename">Multiple selection</span>
+            <div class="card-checkbox"></div>
+          </div>
+          <div class="card-thumb thumb-quiz">
+            <div class="quiz-content">
+              <div style="font-size:9px;color:#888;line-height:1.5;padding:6px;">Which statement below is commonly used to refer to the time period of the Ming Tang Dynasty?</div>
+              <div style="margin:4px 6px;display:flex;flex-direction:column;gap:3px;">
+                <div style="background:#e8f0fe;border-radius:3px;padding:3px 6px;font-size:9px;color:#555;">A. Statement option</div>
+                <div style="background:#f5f5f5;border-radius:3px;padding:3px 6px;font-size:9px;color:#555;">B. Statement option</div>
               </div>
             </div>
-            <div class="file-card-body">
-              <div class="file-card-title">Science-01-03</div>
-              <div class="file-card-meta"><span class="badge badge-green">● Grade 1.2</span></div>
-              <div class="file-card-date">Last activity Jan 17, 2025 00:13</div>
-            </div>
           </div>
-
-          <!-- Card 4 -->
-          <div class="file-card">
-            <div class="file-card-thumb thumb-teal">
-              <div class="doc-icon">
-                <div class="line"></div><div class="line"></div><div class="line"></div>
-              </div>
+          <div class="card-info">
+            <div class="card-info-row">
+              <svg class="card-info-icon" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2"><path d="M4 19V5a2 2 0 012-2h12a2 2 0 012 2v14"/><polyline points="4 19 20 19"/></svg>
+              <span class="card-info-text">Grade 1,2</span>
             </div>
-            <div class="file-card-body">
-              <div class="file-card-title">Science-01-43</div>
-              <div class="file-card-meta"><span class="badge badge-green">● Grade 1.2</span></div>
-              <div class="file-card-date">Last activity Jan 17, 2025 00:13</div>
-            </div>
-          </div>
-
-          <!-- Card 5 -->
-          <div class="file-card">
-            <div class="file-card-thumb thumb-pink">
-              <div class="doc-icon">
-                <div class="line"></div><div class="line"></div><div class="line"></div>
-              </div>
-            </div>
-            <div class="file-card-body">
-              <div class="file-card-title">Science</div>
-              <div class="file-card-meta"><span class="badge badge-green">● Grade 1.2</span></div>
-              <div class="file-card-date">Last activity Jan 17, 2025 00:13</div>
-            </div>
+            <div class="card-date">Last activity Jan 17, 2025 18:13</div>
           </div>
         </div>
-      </section>
 
-      <!-- SECTION 2: Add Activities -->
-      <section class="section">
-        <div class="section-header">
-          <span>🖼️</span>
-          <span class="section-title">Add activities to your slide</span>
-          <a href="#" class="section-link">See all accessed slides →</a>
-        </div>
-        <p style="font-size:12px; color:#888; margin-bottom:14px;">Pick a saved slide to get started. These will be available for 30 days.</p>
-
-        <div class="slides-grid">
-          <div class="slide-card">
-            <div class="slide-thumb">
-              <img src="https://images.unsplash.com/photo-1490750967868-88df5691cc54?w=300&h=160&fit=crop" alt="" />
-            </div>
-            <div class="slide-card-body">
-              <div class="slide-card-title">Science-01-03.pptx</div>
-              <div class="slide-card-meta">Last activity Jan 17, 2025 00:13</div>
-            </div>
+        <!-- Card 3 -->
+        <div class="lib-card">
+          <div class="card-header">
+            <svg class="card-header-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            <span class="card-filename">Science-01-03</span>
+            <div class="card-checkbox"></div>
           </div>
-          <div class="slide-card">
-            <div class="slide-thumb">
-              <img src="https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?w=300&h=160&fit=crop" alt="" />
-            </div>
-            <div class="slide-card-body">
-              <div class="slide-card-title">Science-01-03.pptx</div>
-              <div class="slide-card-meta">Last activity Jan 17, 2025 00:13</div>
-            </div>
-          </div>
-          <div class="slide-card">
-            <div class="slide-thumb">
-              <img src="https://images.unsplash.com/photo-1560807707-8cc77767d783?w=300&h=160&fit=crop" alt="" />
-            </div>
-            <div class="slide-card-body">
-              <div class="slide-card-title">Science-01-03.pptx</div>
-              <div class="slide-card-meta">Last activity Jan 17, 2025 00:13</div>
-            </div>
-          </div>
-          <div class="slide-card">
-            <div class="slide-thumb" style="background:#e8f5e9;">
-              <div class="slide-thumb-bg">🌍</div>
-            </div>
-            <div class="slide-card-body">
-              <div class="slide-card-title">Science-01-03.pptx</div>
-              <div class="slide-card-meta">Last activity Jan 17, 2025 00:13</div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- SECTION 3: Templates -->
-      <section class="section">
-        <div class="section-header">
-          <span>📋</span>
-          <span class="section-title">Ready-to-use Templates</span>
-        </div>
-        <p style="font-size:12px; color:#888; margin-bottom:14px;">Pick a template to start creating your lesson and activities!</p>
-
-        <div class="template-tabs" style="margin-bottom:16px;">
-          <button class="tmpl-tab active">Warm-up</button>
-          <button class="tmpl-tab">Discussion</button>
-          <button class="tmpl-tab">Exit ticket</button>
-          <button class="tmpl-tab">Daily flow</button>
-        </div>
-
-        <div class="templates-grid">
-          <div class="tmpl-card">
-            <div class="tmpl-thumb" style="background: linear-gradient(135deg,#43b89c,#2d8f6f);">
-              <div class="tmpl-thumb-inner">
-                <div class="tmpl-title-small">Morning Greeting</div>
-                <div class="tmpl-lines">
-                  <div class="tmpl-line"></div>
-                  <div class="tmpl-line"></div>
-                </div>
+          <div class="card-thumb">
+            <div class="card-thumb-doc">
+              <div class="doc-placeholder">
+                <div class="dp-line"></div>
+                <div class="dp-line"></div>
+                <div class="dp-line"></div>
               </div>
             </div>
-            <div class="tmpl-card-body">
-              <div class="tmpl-card-title">Morning Greeting</div>
-              <div class="tmpl-card-sub">from 4 min activity</div>
-            </div>
           </div>
-          <div class="tmpl-card">
-            <div class="tmpl-thumb" style="background: linear-gradient(135deg,#f9a825,#f57f17);">
-              <div class="tmpl-thumb-inner">
-                <div class="tmpl-title-small">Morning Greeting</div>
-                <div class="tmpl-lines">
-                  <div class="tmpl-line"></div>
-                  <div class="tmpl-line"></div>
-                </div>
-              </div>
+          <div class="card-info">
+            <div class="card-info-row">
+              <svg class="card-info-icon" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9 10h6M9 14h4"/></svg>
+              <span class="card-info-text">Science</span>
             </div>
-            <div class="tmpl-card-body">
-              <div class="tmpl-card-title">Morning Greeting</div>
-              <div class="tmpl-card-sub">from 4 min activity</div>
+            <div class="card-info-row">
+              <svg class="card-info-icon" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2"><path d="M4 19V5a2 2 0 012-2h12a2 2 0 012 2v14"/><polyline points="4 19 20 19"/></svg>
+              <span class="card-info-text">Grade 1,2</span>
             </div>
-          </div>
-          <div class="tmpl-card">
-            <div class="tmpl-thumb" style="background: linear-gradient(135deg,#5c6bc0,#3949ab);">
-              <div class="tmpl-thumb-inner">
-                <div class="tmpl-title-small">Morning Greeting</div>
-                <div class="tmpl-lines">
-                  <div class="tmpl-line"></div>
-                  <div class="tmpl-line"></div>
-                </div>
-              </div>
-            </div>
-            <div class="tmpl-card-body">
-              <div class="tmpl-card-title">Morning Greeting</div>
-              <div class="tmpl-card-sub">from 4 min activity</div>
-            </div>
-          </div>
-          <div class="tmpl-card">
-            <div class="tmpl-thumb" style="background: linear-gradient(135deg,#ef5350,#b71c1c);">
-              <div class="tmpl-thumb-inner">
-                <div class="tmpl-title-small">Morning Greeting</div>
-                <div class="tmpl-lines">
-                  <div class="tmpl-line"></div>
-                  <div class="tmpl-line"></div>
-                </div>
-              </div>
-            </div>
-            <div class="tmpl-card-body">
-              <div class="tmpl-card-title">Morning Greeting</div>
-              <div class="tmpl-card-sub">from 4 min activity</div>
-            </div>
+            <div class="card-date">Last activity Jan 17, 2025 10:13</div>
           </div>
         </div>
-      </section>
 
-    </main>
+        <!-- Card 4 -->
+        <div class="lib-card">
+          <div class="card-header">
+            <svg class="card-header-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            <span class="card-filename">Science-01-43</span>
+            <div class="card-checkbox"></div>
+          </div>
+          <div class="card-thumb">
+            <div class="card-thumb-doc">
+              <div class="doc-placeholder">
+                <div class="dp-line"></div>
+                <div class="dp-line"></div>
+                <div class="dp-line"></div>
+              </div>
+            </div>
+          </div>
+          <div class="card-info">
+            <div class="card-info-row">
+              <svg class="card-info-icon" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9 10h6M9 14h4"/></svg>
+              <span class="card-info-text">Science</span>
+            </div>
+            <div class="card-info-row">
+              <svg class="card-info-icon" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2"><path d="M4 19V5a2 2 0 012-2h12a2 2 0 012 2v14"/><polyline points="4 19 20 19"/></svg>
+              <span class="card-info-text">Grade 1,2</span>
+            </div>
+            <div class="card-date">Last activity Jan 17, 2025 10:13</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="see-all-center">
+        <a href="#">See all in my library →</a>
+      </div>
+    </section>
+
+    <!-- ── SECTION 2: Add Activities ── -->
+    <section class="section">
+      <div class="section-header">
+        <svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2">
+          <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/>
+        </svg>
+        <span class="section-title">Add activities to your slide</span>
+        <a class="section-see-all" href="#">See all accessed slides →</a>
+      </div>
+      <p class="section-desc">Pick a saved slide to get started. These files will be available for 30 days.</p>
+
+      <div class="card-grid">
+        <div class="act-card">
+          <div class="act-thumb thumb-flowers" style="background:linear-gradient(160deg,#ffb347,#ff6961,#ff9966);"></div>
+          <div class="act-info">
+            <div class="act-title">Science-01-03.pptx</div>
+            <div class="act-date">Last activity Jan 17, 2025 10:13</div>
+          </div>
+        </div>
+        <div class="act-card">
+          <div class="act-thumb" style="background:linear-gradient(160deg,#f9a825,#e65100,#bf360c);"></div>
+          <div class="act-info">
+            <div class="act-title">Science-01-03.pptx</div>
+            <div class="act-date">Last activity Jan 17, 2025 10:13</div>
+          </div>
+        </div>
+        <div class="act-card">
+          <div class="act-thumb" style="background:linear-gradient(160deg,#a5d6a7,#42a5f5,#7e57c2);"></div>
+          <div class="act-info">
+            <div class="act-title">Science-01-03.pptx</div>
+            <div class="act-date">Last activity Jan 17, 2025 10:13</div>
+          </div>
+        </div>
+        <div class="act-card">
+          <div class="act-thumb" style="background:linear-gradient(160deg,#0097a7,#26c6da,#80deea);position:relative;">
+            <div style="position:absolute;bottom:8px;left:8px;font-size:9px;font-weight:700;color:#fff;background:rgba(0,0,0,0.3);padding:2px 6px;border-radius:3px;">The Water Cycle</div>
+          </div>
+          <div class="act-info">
+            <div class="act-title">Science-01-03.pptx</div>
+            <div class="act-date">Last activity Jan 17, 2025 10:13</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="see-all-center">
+        <a href="#">See all accessed slides →</a>
+      </div>
+    </section>
+
+    <!-- ── SECTION 3: Templates ── -->
+    <section class="section">
+      <div class="section-header">
+        <svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2">
+          <rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/>
+        </svg>
+        <span class="section-title">Ready-to-use Templates</span>
+      </div>
+      <p class="section-desc">Pick a template to start creating your lesson and activities!</p>
+
+      <div class="seg-btns">
+        <button class="seg-btn active" onclick="switchTab(this, 'tmpl-tabs')">Warm-up</button>
+        <button class="seg-btn" onclick="switchTab(this, 'tmpl-tabs')">Discussion</button>
+        <button class="seg-btn" onclick="switchTab(this, 'tmpl-tabs')">Exit ticket</button>
+        <button class="seg-btn" onclick="switchTab(this, 'tmpl-tabs')">Daily flow</button>
+      </div>
+
+      <div class="card-grid" id="tmpl-tabs">
+        <!-- Template 1 -->
+        <div class="tmpl-card">
+          <div class="tmpl-thumb" style="background:#f0faf5;">
+            <div class="tmpl-mini" style="background:#43a047;"></div>
+            <div class="tmpl-mini" style="background:#66bb6a;"></div>
+            <div class="tmpl-mini" style="background:#81c784;"></div>
+            <div class="tmpl-mini" style="background:#a5d6a7;display:flex;align-items:center;justify-content:center;">
+              <div style="width:80%;height:80%;background:rgba(67,160,71,0.3);border-radius:2px;display:flex;align-items:center;justify-content:center;">
+                <div style="font-size:7px;font-weight:700;color:#2e7d32;text-align:center;">Morning<br>Greeting</div>
+              </div>
+            </div>
+          </div>
+          <div class="tmpl-info">
+            <div class="tmpl-name">Morning Greeting.pdf</div>
+            <div class="tmpl-sub">Daily opener — standard first-5-min activity</div>
+          </div>
+        </div>
+
+        <!-- Template 2 -->
+        <div class="tmpl-card">
+          <div class="tmpl-thumb" style="background:#fff8e1;">
+            <div class="tmpl-mini" style="background:#f9a825;"></div>
+            <div class="tmpl-mini" style="background:#fbc02d;"></div>
+            <div class="tmpl-mini" style="background:#fdd835;"></div>
+            <div class="tmpl-mini" style="background:#ffee58;display:flex;align-items:center;justify-content:center;">
+              <div style="font-size:7px;font-weight:700;color:#f57f17;text-align:center;">Morning<br>Greeting</div>
+            </div>
+          </div>
+          <div class="tmpl-info">
+            <div class="tmpl-name">Morning Greeting.pdf</div>
+            <div class="tmpl-sub">Daily opener — standard first-5-min activity</div>
+          </div>
+        </div>
+
+        <!-- Template 3 -->
+        <div class="tmpl-card">
+          <div class="tmpl-thumb" style="background:#e8eaf6;">
+            <div class="tmpl-mini" style="background:#5c6bc0;"></div>
+            <div class="tmpl-mini" style="background:#7986cb;"></div>
+            <div class="tmpl-mini" style="background:#9fa8da;"></div>
+            <div class="tmpl-mini" style="background:#c5cae9;display:flex;align-items:center;justify-content:center;">
+              <div style="font-size:7px;font-weight:700;color:#3949ab;text-align:center;">Morning<br>Greeting</div>
+            </div>
+          </div>
+          <div class="tmpl-info">
+            <div class="tmpl-name">Morning Greeting.pdf</div>
+            <div class="tmpl-sub">Daily opener — standard first-5-min activity</div>
+          </div>
+        </div>
+
+        <!-- Template 4 -->
+        <div class="tmpl-card">
+          <div class="tmpl-thumb" style="background:#fce4ec;">
+            <div class="tmpl-mini" style="background:#e91e63;"></div>
+            <div class="tmpl-mini" style="background:#ec407a;"></div>
+            <div class="tmpl-mini" style="background:#f06292;"></div>
+            <div class="tmpl-mini" style="background:#f48fb1;display:flex;align-items:center;justify-content:center;">
+              <div style="font-size:7px;font-weight:700;color:#c2185b;text-align:center;">Morning<br>Greeting</div>
+            </div>
+          </div>
+          <div class="tmpl-info">
+            <div class="tmpl-name">Morning Greeting.pdf</div>
+            <div class="tmpl-sub">Daily opener — standard first-5-min activity</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-logo">
+      <div class="logo-icon" style="width:22px;height:22px;border-radius:5px;background:linear-gradient(135deg,#ff5722,#ff9800);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:11px;">G</div>
+      GoViewBoard
+      <span style="color:#ccc;margin:0 4px;font-weight:300;">|</span>
+      <span style="font-weight:500;color:#555;">Hub</span>
+    </div>
+    <div class="lang-select">
+      🌐 English
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#666" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </div>
   </div>
-
-  <!-- FOOTER -->
-  <footer>
-    <div class="footer-inner">
-      <div>
-        <div class="footer-brand">
-          <div class="logo-icon" style="width:22px;height:22px;background:linear-gradient(135deg,#ff5f2e,#ff8c42);border-radius:5px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:11px;">G</div>
-          GoViewBoard | Hub
-        </div>
-        <div class="footer-lang">🌐 English ▾</div>
-      </div>
-      <div>
-        <div class="footer-col-title">Support</div>
-        <a href="#" class="footer-link">Knowledge base</a>
-        <a href="#" class="footer-link">Support & FAQ</a>
-      </div>
-      <div>
-        <div class="footer-col-title">Resources</div>
-        <a href="#" class="footer-link">Community</a>
-        <a href="#" class="footer-link">Professional development</a>
-      </div>
-      <div>
-        <div class="footer-col-title">Tools</div>
-        <a href="#" class="footer-link">File conversion</a>
-        <a href="#" class="footer-link">myViewBoard Online</a>
-      </div>
+  <hr class="footer-divider"/>
+  <div class="footer-links">
+    <div>
+      <div class="footer-col-title">Support</div>
+      <a class="footer-link" href="#">Knowledge base</a>
+      <a class="footer-link" href="#">Support & FAQ</a>
     </div>
-    <div class="footer-legal">
-      <span>Privacy policy</span>
-      <span>Terms of Use</span>
-      <span>Version: 1.5.61</span>
+    <div>
+      <div class="footer-col-title">Resources</div>
+      <a class="footer-link" href="#">Community</a>
+      <a class="footer-link" href="#">Professional development</a>
     </div>
-  </footer>
+    <div>
+      <div class="footer-col-title">Tools</div>
+      <a class="footer-link" href="#">File conversion</a>
+      <a class="footer-link" href="#">myViewBoard Online</a>
+    </div>
+  </div>
+  <div class="footer-legal">
+    <a href="#">Privacy policy</a>
+    <a href="#">Terms of Use</a>
+    <span>Version: 1.5.61</span>
+  </div>
+</footer>
 
-  <script>
-    // Tab switching – library
-    document.querySelectorAll('.tab-filter .tab').forEach(tab => {
-      tab.addEventListener('click', () => {
-        document.querySelectorAll('.tab-filter .tab').forEach(t => t.classList.remove('active'));
-        tab.classList.add('active');
-      });
-    });
-    // Tab switching – templates
-    document.querySelectorAll('.template-tabs .tmpl-tab').forEach(tab => {
-      tab.addEventListener('click', () => {
-        document.querySelectorAll('.template-tabs .tmpl-tab').forEach(t => t.classList.remove('active'));
-        tab.classList.add('active');
-      });
-    });
-    // Dismiss announcement
-    document.querySelector('.announcement .close-x').addEventListener('click', () => {
-      const bar = document.querySelector('.announcement');
-      bar.style.display = 'none';
-      document.querySelector('.layout').style.marginTop = '48px';
-      document.querySelector('.sidebar').style.top = '48px';
-    });
-  </script>
+<script>
+  function dismissNotif() {
+    const bar = document.getElementById('notifBar');
+    bar.style.display = 'none';
+    document.querySelector('.layout-body').style.marginTop = '64px';
+    document.querySelector('.sidebar').style.top = '64px';
+  }
+  function switchTab(btn, groupId) {
+    const parent = btn.closest('.seg-btns') || btn.parentElement;
+    parent.querySelectorAll('.seg-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+</script>
 </body>
 </html>
